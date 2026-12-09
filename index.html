@@ -394,20 +394,9 @@
     // 1. 生成并注入图标一（深鼠尾草绿极简趋势线）
     (function setupIcon() {
       const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-        <defs>
-          <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#FDFBF7"/>
-            <stop offset="100%" stop-color="#F2EDE4"/>
-          </linearGradient>
-          <linearGradient id="area" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#3D6B59" stop-opacity="0.26"/>
-            <stop offset="100%" stop-color="#3D6B59" stop-opacity="0"/>
-          </linearGradient>
-        </defs>
-        <rect width="512" height="512" fill="url(#bg)"/>
-        <path d="M 104 162 C 236 162, 248 340, 404 340 L 404 432 L 104 432 Z" fill="url(#area)"/>
-        <path d="M 104 162 C 236 162, 248 340, 404 340" fill="none" stroke="#2F5947" stroke-width="26" stroke-linecap="round"/>
-        <circle cx="404" cy="340" r="32" fill="#D96B52"/>
+        <rect width="512" height="512" fill="#FCFAF7"/>
+        <path d="M 104 166 C 236 166, 248 342, 404 342" fill="none" stroke="#2F5947" stroke-width="30" stroke-linecap="round"/>
+        <circle cx="404" cy="342" r="34" fill="#D96B52"/>
       </svg>`;
       const svgUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
       document.getElementById('favicon').href = svgUrl;
