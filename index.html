@@ -394,11 +394,20 @@
     // 1. 生成并注入图标一（深鼠尾草绿极简趋势线）
     (function setupIcon() {
       const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-        <rect width="512" height="512" fill="#2A4034"/>
-        <line x1="100" y1="256" x2="412" y2="256" stroke="#4F6B5C" stroke-width="4" stroke-dasharray="10 14"/>
-        <line x1="100" y1="364" x2="412" y2="364" stroke="#628070" stroke-width="5" stroke-linecap="round"/>
-        <path d="M 106 164 C 228 164, 244 342, 392 342" fill="none" stroke="#FAF8F5" stroke-width="22" stroke-linecap="round"/>
-        <circle cx="394" cy="342" r="22" fill="#D4735E"/>
+        <defs>
+          <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#FDFBF7"/>
+            <stop offset="100%" stop-color="#F2EDE4"/>
+          </linearGradient>
+          <linearGradient id="area" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#3D6B59" stop-opacity="0.26"/>
+            <stop offset="100%" stop-color="#3D6B59" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <rect width="512" height="512" fill="url(#bg)"/>
+        <path d="M 104 162 C 236 162, 248 340, 404 340 L 404 432 L 104 432 Z" fill="url(#area)"/>
+        <path d="M 104 162 C 236 162, 248 340, 404 340" fill="none" stroke="#2F5947" stroke-width="26" stroke-linecap="round"/>
+        <circle cx="404" cy="340" r="32" fill="#D96B52"/>
       </svg>`;
       const svgUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
       document.getElementById('favicon').href = svgUrl;
