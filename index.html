@@ -668,12 +668,17 @@
       }
     };
 
-    document.getElementById('btnExportCsv').onclick = () => {
+    document.getElementById('btnExportCsv').onclick = async () => {
       const csv = 'date,weight\n' + records.map(r => `${r.d},${r.w}`).join('\n');
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
-      a.download = `weight_${getTodayStr()}.csv`;
-      a.click();
+      const box = document.getElementById('importText');
+      box.value = csv;
+      try {
+        await navigator.clipboard.writeText(csv);
+        alert(`已复制全部 ${records.length} 条记录到剪贴板，直接去备忘录或微信粘贴保存即可。`);
+      } catch (e) {
+        box.select();
+        alert('全部数据已显示在上方输入框里，长按全选复制即可。');
+      }
     };
 
     document.getElementById('btnHistory').onclick = () => {
