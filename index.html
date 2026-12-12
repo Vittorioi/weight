@@ -694,7 +694,7 @@
       document.getElementById('btnHistory').click();
     };
 
-    document.getElementById('btnExportImg').onclick = () => {
+document.getElementById('btnExportImg').onclick = () => {
       const st = calcStats();
       if (!st) return;
       const c = document.createElement('canvas');
@@ -737,14 +737,34 @@
       drawChart(tmp, st, { w: 740, h: 580 });
       ctx.drawImage(tmp, 80, 520);
 
-      const a = document.createElement('a');
-      a.href = c.toDataURL('image/png');
-      a.download = `体重趋势_${st.last.d}.png`;
-      a.click();
+      // 弹出高清图预览（适配 iPhone 长按保存 & 原生分享）
+      const dataUrl = c.toDataURL('image/png');
+      const overlay = document.createElement('div');
+      overlay.style.cssText = 'position:fixed;inset:0;background:rgba(28,25,23,0.75);z-index:200;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);';
+      overlay.innerHTML = `
+        <img src="${dataUrl}" style="max-width:100%;max-height:72vh;border-radius:18px;box-shadow:0 12px 40px rgba(0,0,0,0.35);" />
+        <div style="color:rgba(255,255,255,0.85);font-size:13px;margin:14px 0 12px;">长按上方图片，可直接存储到相册</div>
+        <div style="display:flex;gap:10px;width:100%;max-width:320px;">
+          <button id="btnNativeShare" style="flex:1;background:#3D6B59;color:#fff;border:none;border-radius:12px;padding:12px;font-size:14px;font-weight:600;">分享 / 存相册</button>
+          <button id="btnClosePreview" style="flex:1;background:rgba(255,255,255,0.18);color:#fff;border:none;border-radius:12px;padding:12px;font-size:14px;">关闭</button>
+        </div>
+      `;
+      document.body.appendChild(overlay);
+      overlay.querySelector('#btnClosePreview').onclick = () => overlay.remove();
+      overlay.onclick = (e) => { if (e.target === overlay) overlay.remove(); };
+      overlay.querySelector('#btnNativeShare').onclick = async () => {
+        try {
+          const blob = await new Promise(r => c.toBlob(r, 'image/png'));
+          const file = new File([blob], `体重趋势_${st.last.d}.png`, { type: 'image/png' });
+          if (navigator.canShare && navigator.canShare({ files: [file] })) {
+            await navigator.share({ files: [file], title: '体重趋势' });
+          } else {
+            const a = document.createElement('a');
+            a.href = dataUrl; a.download = `体重趋势_${st.last.d}.png`; a.click();
+          }
+        } catch (err) {}
+      };
     };
-
-    window.addEventListener('resize', renderUI);
-    renderUI();
 
     // 5. 注册本地离线缓存
     if ('serviceWorker' in navigator) {
